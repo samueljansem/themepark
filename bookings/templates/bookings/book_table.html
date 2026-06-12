@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Book a Table - Theme Park Dining</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 3rem auto; padding: 0 1rem; }
+    form p { display: flex; flex-direction: column; gap: 0.25rem; margin: 0.75rem 0; }
+    input, select { padding: 0.4rem; font-size: 1rem; }
+    button { padding: 0.6rem 1.5rem; font-size: 1rem; cursor: pointer; }
+    .errorlist { color: #b00020; margin: 0.25rem 0; padding-left: 1.2rem; }
+  </style>
+</head>
+<body>
+  <h1>Book a Table</h1>
+
+  {% if form.non_field_errors %}
+    <ul class="errorlist">
+      {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Book table</button>
+  </form>
+</body>
+</html>
